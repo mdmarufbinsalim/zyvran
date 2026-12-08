@@ -6,28 +6,27 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css",
-    "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts",
-    "./hooks/*": "./src/hooks/*.ts"
+    "./styles.css": "./src/styles.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.2",
+    "@zyvran/contracts": "workspace:*",
     "@zyvran/template-contract": "workspace:*",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.88.0",
-    "tailwind-merge": "^3.7.3"
+    "@zyvran/ui": "workspace:*",
+    "lucide-react": "^1.88.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "next": "^16.5.0",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.0"
   },
   "peerDependencies": {
+    "next": ">=16",
     "react": ">=19"
   }
 }

@@ -14,3 +14,4 @@ export * from './inventory.js';
 export * from './notifications.js';
 export * from './media.js';
 export * from './dashboard.js';
+export * from './format.js';

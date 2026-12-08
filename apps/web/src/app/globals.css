@@ -1,3 +1,7 @@
 @import "tailwindcss";
-/* The active template's theme. Change together with src/template.ts. */
+/* The active storefront template's theme. Change together with src/template.ts. */
 @import "@zyvran/template-default/styles.css";
+/* Admin panel theme, scoped to .admin-theme. */
+@import "./admin.css";
+
+@source "../../../../packages/ui/src";

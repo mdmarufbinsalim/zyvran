@@ -1,9 +1,15 @@
 import type { ReactNode } from 'react';
-import { storeInfo } from '@/config';
-import { template } from '@/template';
+import { StoreShell } from '@/containers/store-shell';
+import { getCategories, getSettings } from '@/lib/server-api';
 
-/** Storefront routes render through the active template. */
-export default function StoreLayout({ children }: { children: ReactNode }) {
-  const { Layout } = template;
-  return <Layout store={storeInfo}>{children}</Layout>;
+// Mock data changes at runtime, so storefront pages render per request.
+export const dynamic = 'force-dynamic';
+
+export default async function StoreLayout({ children }: { children: ReactNode }) {
+  const [settings, categories] = await Promise.all([getSettings(), getCategories()]);
+  return (
+    <StoreShell settings={settings} categories={categories}>
+      {children}
+    </StoreShell>
+  );
 }
