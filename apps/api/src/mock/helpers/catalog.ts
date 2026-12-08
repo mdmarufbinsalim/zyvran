@@ -58,7 +58,10 @@ export function productImage(product: ProductRecord): ImageRef | undefined {
   return product.images[0];
 }
 
-/** Placeholder image for mock data. Real uploads come from object storage. */
-export function placeholderImage(seed: string, alt?: string): ImageRef {
-  return { key: `mock/${seed}`, url: `https://picsum.photos/seed/${encodeURIComponent(seed)}/800/800`, alt };
+/**
+ * Placeholder image for mock data. The key is "mock/<icon>/<seed>"; templates may
+ * draw their own artwork for these keys. `url` is a generic fallback photo.
+ */
+export function placeholderImage(seed: string, alt?: string, icon = 'package'): ImageRef {
+  return { key: `mock/${icon}/${seed}`, url: `https://picsum.photos/seed/${encodeURIComponent(seed)}/800/800`, alt };
 }

@@ -104,6 +104,15 @@ const PRODUCTS: ProductDef[] = [
   { slug: 'old-model-charger', title: 'Micro-USB Charger (old model)', categories: ['chargers-cables'], price: 350, status: 'archived', description: 'Discontinued.' },
 ];
 
+/** Icon used for placeholder artwork, by category slug (nearest ancestor wins). */
+const CATEGORY_ICONS: Record<string, string> = {
+  smartphones: 'smartphone', 'feature-phones': 'phone', laptops: 'laptop', 'chargers-cables': 'cable',
+  headphones: 'headphones', 'phone-cases': 'smartphone', 'leather-cases': 'smartphone', shirts: 'shirt',
+  panjabi: 'shirt', saree: 'sparkles', 'salwar-kameez': 'sparkles', cookware: 'cooking-pot', 'home-decor': 'flower',
+  'rice-grains': 'wheat', 'tea-coffee': 'coffee', electronics: 'cpu', fashion: 'shirt', 'home-kitchen': 'sofa',
+  groceries: 'shopping-basket', toys: 'gamepad',
+};
+
 const SEED_DATE = (daysAgo: number) => new Date(Date.now() - daysAgo * 86_400_000).toISOString();
 
 function cartesian(options: Record<string, string[]>): Record<string, string>[] {
@@ -136,7 +145,7 @@ export function seedCatalog(store: MockDataStore, random: Random) {
         name: def.name,
         slug: def.slug,
         description: def.description,
-        image: depth === 0 ? placeholderImage(`category-${def.slug}`, def.name) : undefined,
+        image: depth === 0 ? placeholderImage(`category-${def.slug}`, def.name, CATEGORY_ICONS[def.slug]) : undefined,
         parentId,
         sortOrder: index,
         isActive: !def.inactive,
@@ -165,7 +174,9 @@ export function seedCatalog(store: MockDataStore, random: Random) {
       description: `<p>${def.description}</p>`,
       status: def.status ?? 'active',
       isFeatured: Boolean(def.featured),
-      images: Array.from({ length: imageCount }, (_, i) => placeholderImage(`${def.slug}-${i + 1}`, def.title)),
+      images: Array.from({ length: imageCount }, (_, i) =>
+        placeholderImage(`${def.slug}-${i + 1}`, def.title, CATEGORY_ICONS[def.categories[0]] ?? 'package'),
+      ),
       categoryIds,
       primaryCategoryId: categoryIds[0],
       options: Object.entries(def.options ?? {}).map(([name, values]) => ({ name, values })),
