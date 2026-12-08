@@ -15,6 +15,7 @@ export class HealthController {
       service: 'zyvran-api',
       version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'dev',
       environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? 'development',
+      dataSource: 'mock',
       time: new Date().toISOString(),
       dependencies: { database },
     };
