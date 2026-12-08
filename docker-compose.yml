@@ -1,0 +1,33 @@
+# Local infrastructure: PostgreSQL and MinIO (S3-compatible storage).
+# Host ports can be changed with POSTGRES_PORT, MINIO_PORT, MINIO_CONSOLE_PORT.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: zyvran
+      POSTGRES_PASSWORD: zyvran
+      POSTGRES_DB: zyvran
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zyvran"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: zyvran
+      MINIO_ROOT_PASSWORD: zyvran-secret
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  minio-data:

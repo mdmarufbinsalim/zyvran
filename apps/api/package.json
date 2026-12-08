@@ -1,0 +1,36 @@
+{
+  "name": "@zyvran/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "pnpm --filter @zyvran/contracts build && nest build",
+    "start": "node dist/main",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "migration:generate": "nest build && typeorm migration:generate -d dist/database/data-source.js",
+    "migration:create": "typeorm migration:create",
+    "migration:run": "nest build && typeorm migration:run -d dist/database/data-source.js",
+    "migration:revert": "nest build && typeorm migration:revert -d dist/database/data-source.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/typeorm": "^12.0.3",
+    "@zyvran/contracts": "workspace:*",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^1.1.4"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/schematics": "^12.0.17",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.0"
+  }
+}

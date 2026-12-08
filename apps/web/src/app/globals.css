@@ -1,0 +1,3 @@
+@import "tailwindcss";
+/* The active template's theme. Change together with src/template.ts. */
+@import "@zyvran/template-default/styles.css";

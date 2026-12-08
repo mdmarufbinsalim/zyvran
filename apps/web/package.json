@@ -1,0 +1,30 @@
+{
+  "name": "@zyvran/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "pnpm --filter @zyvran/contracts build && next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "@zyvran/api-client": "workspace:*",
+    "@zyvran/contracts": "workspace:*",
+    "@zyvran/template-contract": "workspace:*",
+    "@zyvran/template-default": "workspace:*",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.0"
+  }
+}

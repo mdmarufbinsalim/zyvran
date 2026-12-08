@@ -1,0 +1,21 @@
+{
+  "name": "zyvran",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @zyvran/contracts build && pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:web": "pnpm --filter @zyvran/contracts build && pnpm --filter @zyvran/web dev",
+    "dev:api": "pnpm --filter @zyvran/contracts build && pnpm --filter @zyvran/api dev",
+    "typecheck": "pnpm -r typecheck",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.0"
+  }
+}
