@@ -36,7 +36,7 @@ export function CatalogView({ category, query, results, basePath }: CatalogViewP
         </nav>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="display text-[clamp(3rem,7vw,6rem)]">{title}</h1>
+            <h1 className="caps-wide text-[clamp(2.6rem,7vw,6rem)]">{title}</h1>
             {category?.description && <p className="mt-4 max-w-xl text-foreground/65">{category.description}</p>}
           </div>
           <p className="eyebrow tabular text-muted-foreground">

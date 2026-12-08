@@ -10,7 +10,7 @@ export function OrderHistoryView({ orders, loading }: OrderHistoryViewProps) {
     <div className="mx-auto max-w-[1100px] px-5 pt-10 md:px-10 md:pt-14">
       <Link href="/account" className="eyebrow text-muted-foreground hover:text-foreground">← Account</Link>
       <div className="mt-4 flex items-end justify-between border-b border-foreground/15 pb-6">
-        <h1 className="display text-[clamp(3rem,7vw,5rem)]">Orders</h1>
+        <h1 className="caps-wide text-[clamp(2.6rem,7vw,5rem)]">Orders</h1>
         <p className="eyebrow tabular text-muted-foreground">{orders?.total ?? 0} total</p>
       </div>
       {!orders || orders.items.length === 0 ? (

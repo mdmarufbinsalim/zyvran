@@ -35,7 +35,7 @@ export function TrackView({ onRequestCode, onVerify }: TrackViewProps) {
     <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-12 md:px-10 md:pt-20 lg:grid-cols-12">
       <div className="lg:col-span-6">
         <p className="eyebrow text-muted-foreground">Guest orders</p>
-        <h1 className="display mt-4 text-[clamp(3rem,7vw,5.5rem)]">
+        <h1 className="caps-wide mt-4 text-[clamp(2.6rem,7vw,5.5rem)]">
           Where&apos;s my <em className="text-forest">order?</em>
         </h1>
         <p className="mt-6 max-w-md text-lg text-foreground/70">

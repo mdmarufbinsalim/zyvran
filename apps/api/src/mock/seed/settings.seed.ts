@@ -3,7 +3,7 @@ import type { MockDataStore } from '../mock-data.store.js';
 export function seedSettings(store: MockDataStore) {
   store.settings = {
     storeName: 'Zyvran',
-    tagline: 'Everything you need, delivered across Bangladesh.',
+    tagline: 'Clothing, shoes and accessories for women and men, delivered across Bangladesh.',
     currency: 'BDT',
     locale: 'en-BD',
     supportEmail: 'support@zyvran.test',

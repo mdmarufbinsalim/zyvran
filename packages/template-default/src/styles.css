@@ -1,7 +1,7 @@
 /*
  * Default template theme: warm paper, ink and bottle green, with vermilion for sale.
  * Imported by apps/web after Tailwind. Swapping templates swaps this file.
- * Fonts come from apps/web (next/font): --font-fraunces, --font-geist, --font-geist-mono.
+ * Fonts come from apps/web (next/font): --font-serif, --font-archivo, --font-geist-mono.
  */
 @source "./";
 @source "../../ui/src";
@@ -36,11 +36,12 @@
   --forest: #123f2f;
   --forest-deep: #0b2a1f;
   --gold: #c99a3b;
+  --lime: #d4ef6a;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
@@ -72,6 +73,7 @@
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
   --color-gold: var(--gold);
+  --color-lime: var(--lime);
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
@@ -97,7 +99,7 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-feature-settings: 'ss01', 'cv11';
+    font-stretch: 100%;
   }
   ::selection {
     background: var(--forest);
@@ -109,20 +111,38 @@
   /* Large editorial headings. */
   .display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-variation-settings: 'SOFT' 50, 'WONK' 0;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
   }
   .display em {
     font-style: italic;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+  /* Wide, heavy capitals for the wordmark and statement type. */
+  .caps-wide {
+    font-family: var(--font-sans);
+    font-stretch: 125%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.86;
+  }
+  /* An italic serif accent word inside wide caps, e.g. "WEAR <em>what feels</em> LIKE YOU". */
+  .caps-wide em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: 100%;
+    text-transform: none;
+    letter-spacing: -0.01em;
   }
   /* Small uppercase labels. */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-stretch: 112%;
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
   .tabular {
@@ -141,6 +161,14 @@
     pointer-events: none;
     opacity: 0.35;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* A price sticker, slightly rotated. */
+  .sticker {
+    font-family: var(--font-sans);
+    font-stretch: 112%;
+    font-weight: 700;
+    text-transform: uppercase;
+    transform: rotate(-6deg);
   }
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);

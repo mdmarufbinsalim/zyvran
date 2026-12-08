@@ -306,6 +306,7 @@ export class MockProductsService extends ProductsService {
       title: p.title,
       slug: p.slug,
       image: productImage(p),
+      secondaryImage: p.images[1],
       price: money(cheapest.price, c),
       compareAtPrice: cheapest.compareAtPrice ? money(cheapest.compareAtPrice, c) : undefined,
       priceRange: this.priceRange(p),

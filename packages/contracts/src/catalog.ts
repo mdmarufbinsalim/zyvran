@@ -77,6 +77,8 @@ export interface ProductSummary {
   title: string;
   slug: string;
   image?: ImageRef;
+  /** Second photo, for a hover swap on product cards. */
+  secondaryImage?: ImageRef;
   /** Lowest variant price. */
   price: Money;
   compareAtPrice?: Money;

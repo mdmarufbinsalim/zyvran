@@ -55,7 +55,7 @@ export function OrderView({ order, justPlaced, onCancel, onRetryPayment }: Order
           <span className="flex size-12 items-center justify-center rounded-full bg-forest text-paper">
             <Check className="size-6" />
           </span>
-          <h1 className="display mt-6 text-[clamp(3rem,7vw,5.5rem)]">
+          <h1 className="caps-wide mt-6 text-[clamp(2.6rem,7vw,5.5rem)]">
             Thank you, <em className="text-forest">{order.shippingAddress.fullName.split(' ')[0]}.</em>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-foreground/70">

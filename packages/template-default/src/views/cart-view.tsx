@@ -39,7 +39,7 @@ export function CartView({ cart, loading, pendingItemId, onUpdateQuantity, onRem
   return (
     <div className="mx-auto max-w-[1440px] px-5 pt-10 md:px-10 md:pt-14">
       <div className="flex items-end justify-between border-b border-foreground/15 pb-6">
-        <h1 className="display text-[clamp(3rem,7vw,5.5rem)]">Your bag</h1>
+        <h1 className="caps-wide text-[clamp(2.6rem,7vw,5.5rem)]">Your bag</h1>
         <p className="eyebrow tabular text-muted-foreground">{cart.itemCount} items</p>
       </div>
 

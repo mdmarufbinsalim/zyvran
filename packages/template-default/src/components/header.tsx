@@ -11,10 +11,9 @@ import { cn } from '@zyvran/ui/lib/utils';
 
 export function Wordmark({ name, className }: { name: string; className?: string }) {
   return (
-    <span className={cn('display text-[1.65rem] leading-none tracking-[-0.03em]', className)}>
-      {name.slice(0, 1)}
-      <em className="text-forest">{name.slice(1, 3)}</em>
-      {name.slice(3)}
+    <span className={cn('caps-wide inline-flex items-start text-[1.45rem] leading-none', className)}>
+      {name}
+      <span className="ml-[0.12em] mt-[0.08em] size-[0.28em] rounded-full bg-lime ring-1 ring-forest/20" aria-hidden />
     </span>
   );
 }
@@ -79,28 +78,33 @@ export function Header({
         className={cn('sticky top-0 z-40 border-b transition-[background,border-color] duration-300', scrolled || openMenu ? 'border-border bg-background/95 backdrop-blur' : 'border-transparent bg-background')}
         onMouseLeave={scheduleClose}
       >
-        <div className="mx-auto grid h-[4.25rem] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-10">
-          <nav className="flex items-center gap-1">
-            <MobileMenu categories={categories} user={user} storeName={settings.storeName} />
-            <div className="hidden items-center lg:flex">
-              {categories.map((c) => (
-                <Link
-                  key={c.id}
-                  href={`/category/${c.slug}`}
-                  onMouseEnter={() => open(c.id)}
-                  className={cn('rounded-full px-3.5 py-2 text-[0.85rem] transition-colors', openMenu === c.id ? 'bg-foreground text-background' : 'hover:bg-accent')}
-                >
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-          </nav>
-
-          <Link href="/" aria-label={`${settings.storeName} home`} onMouseEnter={() => open(null)}>
+        <div className="mx-auto flex h-[4.25rem] max-w-[1440px] items-center gap-2 px-5 md:px-10">
+          <MobileMenu categories={categories} user={user} storeName={settings.storeName} />
+          <Link href="/" aria-label={`${settings.storeName} home`} onMouseEnter={() => open(null)} className="mr-6 shrink-0 lg:mr-10">
             <Wordmark name={settings.storeName} />
           </Link>
 
-          <div className="flex items-center justify-end gap-1" onMouseEnter={() => open(null)}>
+          <nav className="hidden items-center gap-0.5 lg:flex">
+            <Link
+              href="/search?sort=newest"
+              onMouseEnter={() => open(null)}
+              className="eyebrow flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-[0.7rem] text-forest transition-colors hover:bg-lime/40"
+            >
+              <span className="size-1.5 rounded-full bg-lime ring-2 ring-forest/30" /> New in
+            </Link>
+            {categories.map((c) => (
+              <Link
+                key={c.id}
+                href={`/category/${c.slug}`}
+                onMouseEnter={() => open(c.id)}
+                className={cn('eyebrow rounded-full px-3.5 py-2.5 text-[0.7rem] transition-colors', openMenu === c.id ? 'bg-foreground text-background' : 'hover:bg-accent')}
+              >
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-1" onMouseEnter={() => open(null)}>
             <button type="button" onClick={() => setSearching((s) => !s)} className="flex size-10 items-center justify-center rounded-full hover:bg-accent" aria-label="Search">
               {searching ? <X className="size-[1.15rem]" strokeWidth={1.5} /> : <Search className="size-[1.15rem]" strokeWidth={1.5} />}
             </button>
@@ -122,7 +126,7 @@ export function Header({
             <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 px-10 py-10">
               <div className="col-span-3 border-r border-border pr-8">
                 <p className="eyebrow text-muted-foreground">{active.productCount} products</p>
-                <p className="display mt-3 text-4xl">{active.name}</p>
+                <p className="display mt-3 text-5xl">{active.name}</p>
                 {active.description && <p className="mt-3 text-sm text-muted-foreground">{active.description}</p>}
                 <Link href={`/category/${active.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-forest">
                   Shop all <ArrowRight className="size-4" />
@@ -131,7 +135,7 @@ export function Header({
               <div className="col-span-9 grid grid-cols-3 gap-x-8 gap-y-8">
                 {active.children.map((child) => (
                   <div key={child.id}>
-                    <Link href={`/category/${child.slug}`} className="font-display text-lg hover:text-forest">
+                    <Link href={`/category/${child.slug}`} className="text-[0.95rem] font-semibold hover:text-forest">
                       {child.name}
                     </Link>
                     <ul className="mt-2.5 space-y-1.5">
@@ -249,7 +253,7 @@ function MobileMenu({ categories, user, storeName }: { categories: CategoryNode[
           {categories.map((c, i) => (
             <details key={c.id} className="group border-b border-border py-3" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between">
-                <span className="display text-2xl">{c.name}</span>
+                <span className="caps-wide text-2xl">{c.name}</span>
                 <span className="eyebrow text-muted-foreground group-open:hidden">+</span>
                 <span className="eyebrow hidden text-muted-foreground group-open:inline">−</span>
               </summary>

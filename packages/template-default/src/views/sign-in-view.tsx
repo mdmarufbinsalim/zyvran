@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { SignInViewProps } from '@zyvran/template-contract';
-import { ProductArt } from '../components/product-art';
 
 function GoogleMark() {
   return (
@@ -17,16 +16,20 @@ function GoogleMark() {
 export function SignInView({ settings, googleHref, demoAccounts }: SignInViewProps) {
   return (
     <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-12 md:px-10 md:py-20 lg:grid-cols-12">
-      <div className="hidden lg:col-span-6 lg:block">
-        <div className="grid grid-cols-2 gap-4">
-          {['shirt', 'coffee', 'headphones', 'sparkles'].map((icon, i) => (
-            <ProductArt key={icon} image={{ key: `mock/${icon}/signin-${i}`, url: '' }} className={`aspect-[4/5] rounded-[2px] ${i % 2 ? 'mt-12' : ''}`} label={settings.storeName} />
-          ))}
-        </div>
+      <div className="grain relative hidden overflow-hidden rounded-[4px] bg-forest p-10 text-paper lg:col-span-6 lg:flex lg:min-h-[620px] lg:flex-col lg:justify-between">
+        <span className="eyebrow w-fit rounded-full bg-lime px-3 py-1.5 text-forest-deep">Members</span>
+        <p className="caps-wide text-[clamp(3.5rem,7vw,7rem)]">
+          Your <em className="text-lime">wardrobe,</em> remembered.
+        </p>
+        <ul className="grid grid-cols-3 gap-4 border-t border-paper/15 pt-6 text-sm text-paper/70">
+          <li>Track every order</li>
+          <li>Saved addresses</li>
+          <li>Faster checkout</li>
+        </ul>
       </div>
       <div className="lg:col-span-5 lg:col-start-8">
         <p className="eyebrow text-muted-foreground">Welcome</p>
-        <h1 className="display mt-4 text-[clamp(3rem,6vw,5rem)]">
+        <h1 className="caps-wide mt-4 text-[clamp(2.6rem,6vw,5rem)]">
           Sign in to <em className="text-forest">{settings.storeName}</em>
         </h1>
         <p className="mt-5 text-lg text-foreground/70">Track orders, save addresses and check out faster.</p>

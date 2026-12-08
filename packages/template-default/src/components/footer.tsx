@@ -9,8 +9,8 @@ export function Footer({ settings, categories }: { settings: PublicStoreSettings
       <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-20 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="display text-4xl text-balance md:text-5xl">
-              Good things, <em className="text-[#9cc5a8]">delivered</em> to your door.
+            <p className="display text-5xl text-balance md:text-6xl">
+              Dress well. <em className="text-lime">Pay</em> when it arrives.
             </p>
             <p className="mt-5 max-w-sm text-sm text-paper/60">{settings.tagline}</p>
           </div>
@@ -45,7 +45,7 @@ export function Footer({ settings, categories }: { settings: PublicStoreSettings
           </div>
         </div>
         <div className="mt-20 flex flex-col justify-between gap-6 border-t border-paper/15 pt-8 md:flex-row md:items-end">
-          <Wordmark name={settings.storeName} className="text-[clamp(4rem,14vw,11rem)] leading-[0.8] text-paper [&_em]:text-[#9cc5a8]" />
+          <Wordmark name={settings.storeName} className="text-[clamp(4rem,15vw,13rem)] text-paper" />
           <div className="eyebrow space-y-1 text-right text-[0.62rem] text-paper/45">
             {settings.supportEmail && <p>{settings.supportEmail}</p>}
             {settings.supportPhone && <p>{settings.supportPhone}</p>}

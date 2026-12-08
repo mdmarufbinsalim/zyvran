@@ -107,11 +107,49 @@ export function ProductArt({ image, label, className, size = 'md' }: { image?: I
   );
 }
 
-/** A product image: real photo when uploaded, designed artwork for mock data. */
-export function ProductImage({ image, label, className, size }: { image?: ImageRef; label?: string; className?: string; size?: 'sm' | 'md' | 'lg' }) {
+// Soft studio backdrops for cut-out product photos.
+const BACKDROPS = ['#ece7dd', '#e7e3d8', '#ebe2d9', '#e3e6e0', '#ede4e0', '#e6e4de', '#e9e6df', '#e2e4e6'];
+
+/** Same backdrop for every photo of one product ("seed/<slug>/1.webp" → "<slug>"). */
+function backdropFor(image: ImageRef): string {
+  const parts = image.key.split('/');
+  return BACKDROPS[hash(parts.length > 2 ? parts[parts.length - 2] : image.key) % BACKDROPS.length];
+}
+
+/**
+ * A product image. Photos sit on a soft studio backdrop (they are cut-outs);
+ * mock keys without photos fall back to designed artwork.
+ */
+export function ProductImage({
+  image,
+  label,
+  className,
+  size,
+  fit = 'contain',
+  backdrop,
+}: {
+  image?: ImageRef;
+  label?: string;
+  className?: string;
+  size?: 'sm' | 'md' | 'lg';
+  fit?: 'contain' | 'cover';
+  /** Override the backdrop colour (e.g. an accent tile). */
+  backdrop?: string;
+}) {
   if (isMockImage(image)) return <ProductArt image={image} label={label} className={className} size={size} />;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={image!.url} alt={image!.alt ?? label ?? ''} className={cn('object-cover', className)} loading="lazy" />
+    <div className={cn('relative overflow-hidden', className)} style={{ background: backdrop ?? backdropFor(image!) }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image!.url}
+        alt={image!.alt ?? label ?? ''}
+        loading="lazy"
+        decoding="async"
+        className={cn(
+          'absolute inset-0 h-full w-full',
+          fit === 'contain' ? cn('object-contain drop-shadow-[0_22px_22px_rgba(27,26,23,0.16)]', size === 'sm' ? 'p-[8%]' : 'p-[10%]') : 'object-cover',
+        )}
+      />
+    </div>
   );
 }

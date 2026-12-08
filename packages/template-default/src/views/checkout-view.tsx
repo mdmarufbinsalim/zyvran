@@ -111,7 +111,7 @@ export function CheckoutView({ cart, options, user, savedAddresses, quote, deliv
   return (
     <form onSubmit={submit} noValidate className="mx-auto max-w-[1440px] px-5 pt-10 md:px-10 md:pt-14">
       <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
-        <h1 className="display text-[clamp(3rem,7vw,5.5rem)]">Checkout</h1>
+        <h1 className="caps-wide text-[clamp(2.6rem,7vw,5.5rem)]">Checkout</h1>
         <p className="eyebrow flex items-center gap-2 text-muted-foreground">
           <Lock className="size-3" /> Secure checkout
         </p>

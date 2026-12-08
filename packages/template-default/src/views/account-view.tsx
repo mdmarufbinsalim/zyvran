@@ -27,7 +27,7 @@ export function AccountView({ user, recentOrders, addresses, onUpdateProfile, on
     <div className="mx-auto max-w-[1440px] px-5 pt-10 md:px-10 md:pt-14">
       <div className="border-b border-foreground/15 pb-8">
         <p className="eyebrow text-muted-foreground">Your account</p>
-        <h1 className="display mt-3 text-[clamp(3rem,7vw,5.5rem)]">
+        <h1 className="caps-wide mt-3 text-[clamp(2.6rem,7vw,5.5rem)]">
           Hello, <em className="text-forest">{user.name.split(' ')[0]}.</em>
         </h1>
       </div>
