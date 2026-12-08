@@ -199,7 +199,8 @@ export function seedCatalog(store: MockDataStore, random: Random) {
       if (!category) throw new Error(`Seed: unknown category ${slug}`);
       return category.id;
     });
-    const createdAt = SEED_DATE(100 - index * 2.5);
+    // Interleave dates across the list so "newest" mixes categories.
+    const createdAt = SEED_DATE(5 + ((index * 13) % PRODUCTS.length) * 2.5);
     const product: ProductRecord = {
       id,
       title: def.title,

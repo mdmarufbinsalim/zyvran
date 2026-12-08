@@ -3,7 +3,8 @@ import { ArrowRight, ArrowUpRight, Banknote, CreditCard, Truck } from 'lucide-re
 import { formatMoney, type ProductSummary } from '@zyvran/contracts';
 import type { HomeViewProps } from '@zyvran/template-contract';
 import { cn } from '@zyvran/ui/lib/utils';
-import { ProductCard, ProductGrid } from '../components/product-card';
+import { ProductGrid } from '../components/product-card';
+import { ProductRail } from '../components/product-rail';
 import { ProductImage } from '../components/product-art';
 
 /** A photo tile with a pinned label and an optional rotated price sticker. */
@@ -105,8 +106,8 @@ export function HomeView({ settings, categories, featured, newest }: HomeViewPro
         <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex gap-8" aria-hidden={copy === 1}>
-              {words.map((w) => (
-                <span key={`${copy}-${w}`} className="caps-wide flex items-center gap-8 text-[2rem]">
+              {words.map((w, i) => (
+                <span key={`${copy}-${i}`} className="caps-wide flex items-center gap-8 text-[2rem]">
                   {w}
                   <span className="display text-3xl italic">✺</span>
                 </span>
@@ -121,14 +122,14 @@ export function HomeView({ settings, categories, featured, newest }: HomeViewPro
         <Heading kicker="01 — Departments" title="Shop by" italic="mood" />
         <div className="mt-10 grid gap-3 md:grid-cols-3">
           {categories.map((c, i) => (
-            <Link key={c.id} href={`/category/${c.slug}`} className="group relative block overflow-hidden rounded-[4px]">
+            <Link key={c.id} href={`/category/${c.slug}`} className="group @container relative block overflow-hidden rounded-[4px]">
               <ProductImage image={c.image} className={cn('aspect-[3/4] w-full transition-transform duration-700 group-hover:scale-[1.04]')} backdrop={['#e6e0d3', '#dfe4dc', '#ece0da'][i % 3]} size="lg" />
               <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
                 <span className="eyebrow rounded-full bg-paper/90 px-3 py-1.5">{c.productCount} pieces</span>
                 <span className="caps-wide text-xl text-foreground/25">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="caps-wide text-[clamp(2.4rem,5vw,4.2rem)]">{c.name}</p>
+                <p className="caps-wide text-[clamp(1.75rem,8.4cqw,4.2rem)]">{c.name}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {c.children.map((x) => (
                     <span key={x.id} className="rounded-full bg-paper/90 px-3 py-1 text-xs backdrop-blur transition-colors group-hover:bg-paper">
@@ -182,12 +183,8 @@ export function HomeView({ settings, categories, featured, newest }: HomeViewPro
       <section className="mx-auto max-w-[1440px] px-5 pt-28 md:px-10">
         <Heading kicker="04 — Fresh drops" title="Just" italic="landed" href="/search?sort=newest" linkLabel="See all new" />
       </section>
-      <div className="mx-auto mt-10 max-w-[1440px] overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:px-10">
-        <div className="flex gap-4">
-          {newest.map((p) => (
-            <ProductCard key={p.id} product={p} className="w-[64vw] shrink-0 sm:w-[36vw] lg:w-[22vw] xl:w-[19rem]" />
-          ))}
-        </div>
+      <div className="mt-10">
+        <ProductRail products={newest} label="Just landed" />
       </div>
 
       {/* ---------- Payment & delivery (from settings) ---------- */}
